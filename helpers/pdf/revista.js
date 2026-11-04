@@ -84,7 +84,7 @@ module.exports = async (req, res) => {
 modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},*/
     const where = {
       estado: 1,
-      destacado: 2,
+      destacado: 3,
       [Op.and]: items
     };
 
@@ -108,58 +108,118 @@ modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},
     const fontDesigner = path.join(__dirname, '../../public/css/fonts/Designer.otf');
     const fontMontserrat = path.join(__dirname, '../../public/css/fonts/Montserrat.ttf');
     const fontMontserratBold = path.join(__dirname, '../../public/css/fonts/Montserrat-Bold.ttf');
+    const fontRobotoCondensed = path.join(__dirname, '../../public/css/fonts/Roboto_Condensed-SemiBold.ttf');
+    
 
     doc.registerFont('Designer', fontDesigner);
     doc.registerFont('Montserrat', fontMontserrat);
     doc.registerFont('Montserrat-Bold', fontMontserratBold);
+    doc.registerFont('Roboto-Condensed-SemiBold', fontRobotoCondensed);
 
-    // Pipe al response
+        // Pipe al response
     doc.pipe(res);
 
-    // Cada vez que agrego página le pongo el fondo
-    doc.on('pageAdded', () => {
-      doc.image(
-        path.join(__dirname, '../../public/images/oferta/fondo3.png'),
-        0, 0,
-        { width: 595.17, height: 850.5, align: 'stretch' }
-      );
-    });
-
-    // Contenido inicial
+    // --- TAPA ---
     doc.image(
-      path.join(__dirname, '../../public/images/oferta/fondo3.png'),
+      path.join(__dirname, '../../public/images/oferta/tapa.png'),
       0, 0,
       { width: 595.17, height: 850.5 }
     );
 
     // Variables de paginación
     const cuadrosPorPagina = 15;
-    const paginasTotal = Math.ceil(articulos.length / cuadrosPorPagina) + 1;
-    let cuadrosCuenta = 1, indice = 0;
+    const paginasTotal = Math.ceil(articulos.length / cuadrosPorPagina);
+    let cuadrosCuenta = 1;
+    let indice = 0;
 
-    for (let numero_pagina = 1; numero_pagina < paginasTotal; numero_pagina++) {
+    // Fondos según línea
+    const fondosPorLinea = {
+      '10': 'FONDO_RENAULT.png',
+      '20': 'FONDO_FORD.png',
+      '30': 'FONDO_GM.png',
+      '40': 'FONDO_FIAT.png',
+      '50': 'FONDO_VW.png',
+      '60': 'FONDO_PEUGEOT.png',
+      '80': 'FONDO_TOYOTA.png'
+    };
+
+    // Prioridad para resolver empates
+    const ordenLineas = [1000, 2000, 3000, 4000, 5000, 6000, 8000];
+
+    // Recorrer las páginas de contenido
+    for (let numero_pagina = 1; numero_pagina <= paginasTotal; numero_pagina++) {
+
+      // Obtener los artículos correspondientes a esta página
+      const articulosPagina = articulos.slice(
+        (numero_pagina - 1) * cuadrosPorPagina,
+        numero_pagina * cuadrosPorPagina
+      );
+
+      // Contar artículos por línea
+      const conteoLineas = {};
+
+      articulosPagina.forEach(art => {
+        const linea = String(art.linea_id);
+        conteoLineas[linea] = (conteoLineas[linea] || 0) + 1;
+      });
+
+      // Determinar la línea más repetida
+      const lineasOrdenadas = Object.keys(conteoLineas).sort((a, b) => {
+        const diferencia = conteoLineas[b] - conteoLineas[a];
+
+        if (diferencia !== 0) return diferencia;
+
+        const prioridadA = ordenLineas.indexOf(Number(a));
+        const prioridadB = ordenLineas.indexOf(Number(b));
+
+        return (prioridadA === -1 ? Infinity : prioridadA) -
+               (prioridadB === -1 ? Infinity : prioridadB);
+      });
+
+      const lineaGanadora = lineasOrdenadas[0];
+
+      console.log('========== DIAGNOSTICO FONDOS ==========');
+console.log('Artículos de la página:',
+  articulosPagina.map(art => art.linea_id)
+);
+console.log('Conteo por línea:', conteoLineas);
+console.log('Línea ganadora:', lineaGanadora);
+console.log('Fondos disponibles:', fondosPorLinea);
+console.log('Fondo encontrado:', fondosPorLinea[lineaGanadora]);
+console.log('========================================');
+
+      // Seleccionar fondo correspondiente
+      const nombreFondo = fondosPorLinea[lineaGanadora] || 'fondo3.png';
+
+      const fondoPath = path.join(
+        __dirname,
+        '../../public/images/oferta/',
+        nombreFondo
+      );
+
+      // Crear página de contenido
+      doc.addPage();
+
+      // Dibujar el fondo antes de los artículos
+      doc.image(fondoPath, 0, 0, {
+        width: 595.17,
+        height: 850.5
+      });
+
       // Variables de posición
-      let pos_hor = 31, pos_ver = 105, cuenta_cols = 0;
+      let pos_hor = 31, pos_ver = 110, cuenta_cols = 0;
 
-      for (; cuadrosCuenta <= cuadrosPorPagina * numero_pagina; cuadrosCuenta++) {
-        const art = articulos[indice];
-
-        // Imagen de artículo
-        const imgPath = path.join(
-          __dirname,
-          `../../public/images/articulos/${art.linea_id}/${art.codigo.replace('/', '-')}.jpg`
-        );
-        if (fs.existsSync(imgPath)) {
-          doc.image(imgPath, pos_hor + 15, pos_ver + 25, {
-            width: 85, height: 85, align: 'center', valign: 'center'
-          });
-        }
-
+      for (
+        ;
+        cuadrosCuenta <= cuadrosPorPagina * numero_pagina;
+        cuadrosCuenta++
+      ) {
+        const art = articulos[indice];  
         // Recuadro
         doc.image(
           path.join(__dirname, `../../public/images/oferta/recuadros/${art.linea_id}.png`),
           pos_hor, pos_ver,
-          { width: 172, height: 122, align: 'center', valign: 'center' }
+          { width: 172, height: 102, align: 'center', valign: 'center' }
         );
         // RecuadroNuevo
         if (art.pr_nuevo === 1) {
@@ -168,6 +228,16 @@ modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},
           pos_hor + 110, pos_ver + 44,
           { width: 50, height: 40, align: 'center', valign: 'center' }
         )};
+        // Imagen de artículo
+        const imgPath = path.join(
+          __dirname,
+          `../../public/images/articulos/${art.linea_id}/${art.codigo.replace('/', '-')}.png`
+        );
+        if (fs.existsSync(imgPath)) {
+          doc.image(imgPath, pos_hor + 15, pos_ver + 22, {
+            width: 75, height: 75, align: 'center', valign: 'center'
+          });
+        }
 
         // Texto
         doc
@@ -197,26 +267,26 @@ modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},
         // Modelo
         doc.fontSize(6)
           .font('Montserrat-Bold') // Normal font
-          .text(modelo, pos_hor + 7, pos_ver + 23, { width: 160, align: 'left' });
+          .text(modelo, pos_hor + 7, pos_ver + 18, { width: 160, align: 'left' });
 
         // Descripción en negrita
         doc.fontSize(6)
           .font('Montserrat') // Negrita
-          .text(descripcion, pos_hor + 5, pos_ver + 106, { width: 165, align: 'left' });
+          .text(descripcion, pos_hor + 5, pos_ver + 92, { width: 165, align: 'left' });
 
         // Características en negrita
         doc.fontSize(6)
           .font('Montserrat') // Negrita
-          .text(caracteristicas, pos_hor + 110, pos_ver + 38, { width: 50, align: 'left' });
+          .text(caracteristicas, pos_hor + 110, pos_ver + 35, { width: 50, align: 'left' });
 
         // --- comentar hasta //fin p/PRECIO EN BLANCO ---
-        doc
+        /*doc
           .fillColor('white')
           .strokeColor('white')
           .lineWidth(0.4)
           .fontSize(9)
           .font('Designer') 
-          /*.text(`$ ${Math.round((art.precio / 100) * 0.57)}`, pos_hor + 116, pos_ver + 94, {
+          .text(`$ ${Math.round((art.precio / 100) * 0.57)}`, pos_hor + 116, pos_ver + 78, {
           stroke: false,
           fill: true,
           characterSpacing: 0.5
@@ -224,13 +294,23 @@ modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},
         //
 
         // --- NÚMERO DE PÁGINA EN BLANCO (relleno) ---
+        // Guardar el estado actual del PDF
+        doc.save();
+
+        // Estirar el texto verticalmente un 10%
+        doc.scale(1, 1.10, { origin: [285, 770] });
+
         doc
+          .font('Roboto-Condensed-SemiBold')
           .fillColor('white')
-          .fontSize(15)
-          .text(numero_pagina, 290, 780, {
-            stroke: false,  // solo relleno
+          .fontSize(40)
+          .text(String(numero_pagina).padStart(2, '0'), 285, 770, {
+            stroke: false,
             fill: true
           });
+        
+        // Restaurar el estado original
+        doc.restore();
 
         // Avanzar posiciones
         pos_hor += 179; // 172 + 7
@@ -240,17 +320,13 @@ modelos: { [Op.like]: '%CRUZE%' },codigo: { [Op.notIn]: ['3061/53', '3061/55']},
         if (cuenta_cols === 3) {
           cuenta_cols = 0;
           pos_hor = 31;
-          pos_ver += 127; // 122 + 5
+          pos_ver += 117; // 122 + 5 antes era 129
         }
-        // Salir si llegamos al final
+                // Salir si llegamos al final
         if (cuadrosCuenta === articulos.length) break;
       }
 
-      // Agregar nueva página si faltan más artículos
-      if (indice % cuadrosPorPagina === 0 && indice < articulos.length) {
-        doc.addPage();
-      }
-    }
+    } // Cierra el for de las páginas
 
     // Finalizar PDF
     doc.end();

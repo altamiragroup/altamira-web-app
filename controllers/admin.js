@@ -372,6 +372,15 @@ deposito: async (req, res) => {
   precios_pdf: (req, res) => {
     lista_precios_PDF(res);
   },
+  altaProvisoria: async (req, res) => {
+    try {
+
+      return res.render('admin/altaProvisoria');
+
+    } catch (err) {
+      console.error(err);
+    }
+  },
   prueba: async (req, res) => {
     try {
       comprobante_PDF.comprobante(5008, 79614, 'Factura', res);

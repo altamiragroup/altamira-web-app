@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../partials/head') %>
+        <meta name="googlebot" content="noindex">
+        <meta name="robots" content="noindex">
+
+        <link rel="stylesheet" href="/css/admin/headerAdmin.css">
+        <link rel="stylesheet" href="/css/admin/admin.css">
+        <link rel="stylesheet" href="/css/admin/panel.css">
+        <style>
+            .alta-provisoria {
+                width: 100%;
+            }
+            .alta-provisoria .formulario {
+                margin-top: 0;
+                padding: 20px;
+            }
+            .alta-provisoria .section-title {
+                margin-bottom: 20px;
+            }
+            .alta-provisoria .campo {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                margin-bottom: 15px;
+            }
+            .alta-provisoria .campo label {
+                font-weight: 600;
+                color: gray;
+            }
+            .alta-provisoria .campo input,
+            .alta-provisoria .campo select,
+            .alta-provisoria .campo textarea {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 3px;
+                box-sizing: border-box;
+            }
+
+            .alta-provisoria .campo textarea {
+                resize: vertical;
+            }
+
+            .alta-provisoria .fila {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .alta-provisoria .fila .campo {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .alta-provisoria .seccion {
+                margin-bottom: 20px;
+            }
+
+            .alta-provisoria .seccion h3 {
+                color: #ffc107;
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .alta-provisoria .linea {
+                background-color: #e9ecef;
+                color: #495057;
+            }
+
+            .alta-provisoria .acciones {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .alta-provisoria .btn-provisorio {
+                background-color: #ffc107;
+                border: 1px solid #ffc107;
+                color: #212529;
+                padding: 10px 20px;
+                border-radius: 3px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .alta-provisoria .btn-cancelar {
+                background-color: #6c757d;
+                border: 1px solid #6c757d;
+                color: #fff;
+                padding: 10px 20px;
+                border-radius: 3px;
+                cursor: pointer;
+            }
+
+            .alta-provisoria .aviso {
+                background-color: rgba(255, 193, 7, 0.12);
+                border: 1px solid #ffc107;
+                padding: 12px;
+                margin-bottom: 20px;
+                border-radius: 3px;
+                color: gray;
+            }
+        </style>
+
+</head>
+
+<body>
+    <%- include('../partials/admin/headerAdmin.ejs') %>
+        <div class="container-fluid panel wrap">
+            <%- include('./menu.ejs') %>
+                <div class="dashboard-altaprovisoria">
+                    <div class="container alta-provisoria">
+                        <!-- ENCABEZADO -->
+                        <div class="item">
+                            <div class="title wrap">
+                                <img src="/images/icons/catalogo/tags-solid.png" alt="">
+                                <h3>Alta Provisoria de Artículos</h3>
+                            </div>                            
+                            <div class="formulario">
+                                <p>
+                                    Carga inicial de artículos para posterior
+                                    alta en Softland.
+                                </p>
+                                <div class="aviso">
+                                    <strong color="black">Estado:</strong>
+                                    Carga provisoria (sin grabación en Softland).
+                                </div>
+                            </div>
+                        </div>
+                        <!-- titulo -->                        
+                        <div class="item">                                                                                   
+                            <div class="formulario">                                
+                                <div class="title wrap">
+                                    <img src="/images/icons/catalogo/tags-solid.png" alt="">
+                                    <h3>Clasificación</h3>
+                                </div> 
+                                <div class="fila">
+                                    <div class="campo">
+                                        <input type="text" id="linea" class="codigo" placeholder="Elija la linea">
+                                        <select id="linea" name="linea">
+                                            <option value="">
+                                                Seleccione Linea
+                                            </option>                                                                                                                                              
+                                            <option value="1">
+                                                RENAULT
+                                            </option>
+                                        </select>                                                                                
+                                    </div>
+                                    <div class="campo">
+                                        <label for="descripcion">
+                                            Descripción
+                                        </label>
+                                    <input type="text" id="descripcion" name="descripcion" placeholder="Descripción del artículo" maxlength="200">
+                                    </div>
+                                </div>
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="descripcion_corta">
+                                            Caracteristicas
+                                        </label>
+                                        <input type="text" id="descripcion_corta" name="descripcion_corta"
+                                            placeholder="Caracteristicas">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="marca">
+                                            Modelos
+                                        </label>
+                                        <input type="text" id="marca" name="marca" placeholder="Modelos">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- CLASIFICACIÓN -->
+                        <div class="item">                            
+                            <div class="formulario">
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="rubro">
+                                            Rubro
+                                        </label>
+                                        <select id="rubro" name="rubro">
+                                            <option value="">
+                                                Seleccionar rubro
+                                            </option>
+                                            <option value='1'>
+                                                ACCESORIOS
+                                            </option>
+                                            <option value='2'>
+                                                ADMISION Y ESCAPE
+                                            </option>
+                                            AIRE ACONDICIONADO
+                                            <option value='3'>
+                                                ARANDELAS UNIVERSALES
+                                            </option>
+                                            <option value='4'>
+                                                ...............
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="familia">
+                                            SubRubros
+                                        </label>
+                                        <select id="familia" name="familia">
+                                            <option value="">
+                                                Seleccionar SubRubro
+                                            </option>
+                                            <option value="1">
+                                                PARTES HORQUILLA EMBRAGUE
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="campo">
+                                        <label for="tipo_articulo">
+                                            Tipo de Artículo
+                                        </label>
+                                        <select id="tipo_articulo" name="tipo_articulo">
+                                            <option value="">
+                                                Seleccionar tipo
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- titulo -->
+                        <div class="item">                            
+                            <div class="formulario">
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="unidad">
+                                            UNIDAD DE VTA.
+                                        </label>                                        
+                                            <input type="number" name="cantidad" value="1" id="">                                        
+                                    </div>
+                                    <div class="campo">
+                                        <label for="origen">
+                                            Origen
+                                        </label>
+                                        <select id="origen" name="origen">
+                                            <option value="">
+                                                Seleccionar origen
+                                            </option>
+                                            <option value="NACIONAL">
+                                                NACIONAL
+                                            </option>
+                                            <option value="IMPORTADO">
+                                                IMPORTADO
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="proveedor">
+                                            Proveedor
+                                        </label>
+                                        <input type="text" id="proveedor" name="proveedor" placeholder="Proveedor">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="codigo_proveedor">
+                                            Código de Proveedor
+                                        </label>
+                                        <input type="text" id="codigo_proveedor" name="codigo_proveedor" placeholder="Código proveedor">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ATRIBUTOS -->
+                        <div class="item">                            
+                            <div class="formulario">
+                                <div class="aviso">
+                                    Esta sección será ampliada con los atributos
+                                    y relaciones reales del artículo.
+                                </div>
+                                <div class="fila">
+                                    <div class="campo">
+                                        <label for="modelo">
+                                            Modelo
+                                        </label>
+                                        <input type="text" id="modelo" name="modelo" placeholder="Modelo">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="codigo_oem">
+                                            Código OEM
+                                        </label>
+                                        <input type="text" id="codigo_oem" name="codigo_oem" placeholder="Código OEM">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- OBSERVACIONES -->
+                        <div class="item">                            
+                            <div class="formulario">
+                                <div class="title wrap">
+                                    <img src="/images/icons/catalogo/tags-solid.png" alt="">
+                                    <h3>Observaciones</h3>
+                                </div>
+                                <div class="campo">
+                                    <label for="observaciones">
+                                        Observaciones
+                                    </label>
+                                    <textarea id="observaciones" name="observaciones" rows="5"
+                                        placeholder="Observaciones del artículo"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ACCIONES -->
+                        <div class="item">
+                            <div class="formulario">
+                                <div class="acciones">
+                                    <button type="button" class="btn-cancelar" onclick="window.history.back();">
+                                        Cancelar
+                                    </button>
+                                    <button type="button" class="btn-provisorio" id="btnGuardarProvisorio">
+                                        Guardar Provisorio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+</body>
+</html>

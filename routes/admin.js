@@ -30,6 +30,7 @@ router.get('/revistas/nueva', auth, controller.revista);
 router.post('/revistas/nueva', auth, controller.revista);
 
 router.get('/precios', auth, controller.precios_pdf);
+router.get('/altaProvisoria', auth, controller.altaProvisoria);
 
 
 module.exports = router;
