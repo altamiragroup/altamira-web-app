@@ -8,8 +8,8 @@ window.addEventListener('load', () => {
       const aviso = document.createElement('div');
       aviso.innerHTML = `
         <p>Su cuenta posee articulos pendientes <b>con stock</b>, ¿desea agregarlos a su pedido?</p>
-        <button class="agregar-pendientes" style="background-color: #46fd46">agregar al carrito</button>
-        <button class="descartar-pendientes">eliminar pendientes</button>
+        <button class="agregar-pendientes" id="add"><div class="btn_pdte pdte_add">Agregar al carrito</div></button>
+        <button class="descartar-pendientes"><div class="btn rojo">eliminar pendientes</div></button>
         `;
       div.appendChild(aviso);
       div.style.display = 'block';

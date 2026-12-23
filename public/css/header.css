@@ -98,15 +98,17 @@ header {
 }
 
 .menu {
+    font-family: 'NexaRust';
     background: #face00;
     width: 100%;
+    height: 2.8em;
     display: flex;
     justify-content: center;
-    gap: 60px;
-    padding: 8px 0px 8px 0px;
+    align-items: center;
+    gap: 60px;    
     position: relative;
     margin-top: -10px;
-    text-shadow: #e0e0e0 1px 1px 0;
+
 }
 
 .menu a {
@@ -167,7 +169,7 @@ nav ul {
     padding: 0;
     font-family: Open Sans;
     list-style: none;
-    margin: 4em auto;
+    margin: 1em auto;
     text-align: center;
 }
 
@@ -228,6 +230,115 @@ nav ul a:hover {
     color: #ed2d32;
 }
 
+/* MENU NUEVO 12-2026 */
+
+.menu ul {
+    display: flex;
+    position: relative;
+    gap: 25px;
+}
+
+.menu ul li {
+    position: relative;
+    list-style: none;
+    width: 40px;
+    height: 40px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.menu ul li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 60px;
+    background: linear-gradient(45deg, var(--i), var(--j));
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.menu ul li::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    height: 100%;
+    border-radius: 60px;
+    background: linear-gradient(45deg, var(--i), var(--j));
+    transition: 0.5s;
+    filter: blur(15px);
+    z-index: -1;
+    opacity: 0;
+}
+
+.menu ul li:hover {
+    width: 180px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0);
+}
+
+.menu ul li:hover::before {
+    opacity: 1;
+}
+
+.menu ul li:hover::after {
+    opacity: 0.5;
+}
+
+.menu ul li ion-icon {
+    color: #0a63c9;
+    font-size: 1.75em;
+    transition: 0.5s;
+    transition-delay: 0.25s;
+}
+
+.menu ul li:hover ion-icon {
+    transform: scale(0);
+    color: #fff;
+    transition-delay: 0s;
+}
+
+.menu ul li span {
+    position: absolute;
+    display: flex;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.menu ul li .title {
+    font-family: 'NexaRust';
+    color: #fff;
+    font-size: 1.1em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: scale(0);
+    transition: 0.5s;
+    transition-delay: 0s;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.menu ul li:hover .title {
+    transform: scale(1);
+    transition-delay: 0.25s;
+    text-align: center;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-left: 15%;
+    flex-direction: row;
+    align-content: center;
+    justify-content: center;
+}
+
+#listas {
+    margin-left: 2.5em;
+}
+ 
 /* EXTRA SMALL----------------------------------------------------- */
 @media (max-width: 768px) {
 
@@ -255,42 +366,98 @@ nav ul a:hover {
         display: none;
     }
 
-    /*-----------------*/
+    /* MENU MOVIL */
     .menu {
         position: absolute;
         top: 75px;
         left: 0;
-        width: 50%;
-        background: #000;
+        width: 100%;
+        background: #face00;
+        display: flex;
         flex-direction: column;
         max-height: 0;
         overflow: hidden;
         transition: max-height .4s ease;
         z-index: 9;
-        border-radius: 10px;
-  }
+        border-radius: 0 0 10px 10px;
+    }
 
     .menu.active {
         max-height: 300px;
     }
 
-    .menu a {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        color: #fcba0157;
-        margin-left: 10px;
-        border-bottom: 1px solid #e4cd8e;
+    .menu ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin: 0;
+        padding: 0;
     }
 
-    /*.menu a:nth-child(2n+1) {
-        background: #ffffff !important;
-    }*/
-}
+    .menu ul li {
+        width: 100%;
+        height: 45px;
+        background: #face00;
+        border-radius: 0;
+        box-shadow: none;
+        cursor: pointer;
+    }
 
+    .menu ul li:hover {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .menu ul li::before,
+    .menu ul li::after {
+        display: none;
+    }
+
+    .menu ul li .icon {
+        display: none;
+    }
+
+    .menu ul li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        color: #ffba00;
+        text-decoration: none;
+        border-bottom: 1px solid #e4cd8e;
+        background: #111; !important;
+        line-height: 1;
+    }
+
+    .menu ul li .title {
+        position: static;
+        display: block;
+        transform: none;
+        color: #ffba00;
+        font-size: 16px;
+        margin: 0;
+        text-align: center;
+        letter-spacing: 0.05em;
+    }
+
+    .menu ul li:hover .title {
+        transform: none;
+        margin: 0;
+    }
+}
 /* SMALL-----------------------------------------------------------------*/
 @media (min-width: 769px) and (max-width: 991px) {
     .menu-movil {
         display: none;
     }
+     .menu ul li .icon {
+    top: 5px;
+    left: 5px;
+ }
 }
 
 /* MEDIUM---------------------------------------------------------------------------------------*/
@@ -304,5 +471,5 @@ nav ul a:hover {
 @media (min-width: 1201px) {
     .menu-movil {
         display: none;
-    }
+    }    
 }

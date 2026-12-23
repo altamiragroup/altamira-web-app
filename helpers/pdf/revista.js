@@ -286,7 +286,7 @@ console.log('========================================');
           .lineWidth(0.4)
           .fontSize(9)
           .font('Designer') 
-          .text(`$ ${Math.round((art.precio / 100) * 0.57)}`, pos_hor + 116, pos_ver + 78, {
+          .text(`$ ${Math.round((art.precio / 100) * 0.6)}`, pos_hor + 116, pos_ver + 78, {
           stroke: false,
           fill: true,
           characterSpacing: 0.5

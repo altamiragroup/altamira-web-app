@@ -1,21 +1,43 @@
 <header class="contenedor-total wrap">
 
-    <div class="logo">
-        <a href="/"><img src="/images/logos/logoaltamira.png"></a>
-    </div>
+  <div class="logo">
+    <!-- REEMPLAZAR RUTA POR /images/logos/logoaltamira.png PARA LAS FIESTAS*/-->
+    <a href="/"><img src="/images/logos/logoaltamira_FIESTA.png"></a>
+  </div>
 
-    <div class="page-header contenedor wrap">
-        <div class="menu-wrapper">            
-        </div>        
+  <div class="page-header contenedor wrap">
+    <div class="menu-wrapper">
     </div>
-    <nav class="menu">
-        <a href="/nosotros/">NOSOTROS</a>
-        <a href="/catalogo/">CATALOGO</a>
-        <a href="/precios/">PRECIOS</a>
-        <a href="/contacto/">CONTACTO</a>
-    </nav>    
-    <!---------- REDES SOCIALES ENCABEZADO  ------->
-    <!--
+  </div>
+  <nav class="menu">
+    <ul>
+      <li style="--i:#c50402;--j:#ff2a2a">
+        <a href='/nosotros/'>
+        <span class="icon"><ion-icon src="/svg/nosotros.svg"></ion-icon></span>
+        <span class="title">NOSOTROS</span>
+        </a>
+      </li>
+      <li style="--i:#c50402;--j:#ff2a2a">
+        <a href='/catalogo/'>
+        <span class="icon"><ion-icon name="storefront-outline"></ion-icon></span>
+        <span class="title">CATALOGO</span>
+        </a>
+      </li>
+      <li style="--i:#c50402;--j:#ff2a2a">
+        <a href='/precios/'>
+        <span class="icon"><ion-icon name="newspaper-outline"></ion-icon></span>
+        <span class="title" id="listas">LISTAS</span>
+        </a>
+      </li>
+      <li style="--i:#c50402;--j:#ff2a2a">
+        <a href='/contacto/'>
+        <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+        <span class="title">CONTACTO</span>
+        </a>
+    </ul>
+  </nav>
+  <!---------- REDES SOCIALES ENCABEZADO  ------->
+  <!--
     <div class="page-header redes">
         <a class="moblink" href="tel:1160514270"><i class="fab fa-whatsapp fa-2x"></i></a>
         <a href="https://www.instagram.com/altamira_group/" title="Instagram" target="_blank"><i
@@ -23,23 +45,26 @@
         <a href="https://www.facebook.com/Altamiragroupsa/" title="Facebook" target="_blank"><i
                 class="fab fa-facebook-square fa-2x"></i></a>
     </div>-->
-    <!-- USUARIOS ----------------------------------------------------------------->
-    <div class="page-header usuarios contenedor-total">        
-        <div class="usuarios contenedor wrap">
-            <a href="/ingresar">
-                <%= title_login %><b></b>            
-            <img src="/images/icons/catalogo/user-circle-solid.png" alt=""></a>
-        </div>
+  <!-- USUARIOS ----------------------------------------------------------------->
+  <div class="page-header usuarios contenedor-total">
+    <div class="usuarios contenedor wrap">
+      <a href="/ingresar">
+        <b><%= title_login %></b>
+          <img src="/images/icons/catalogo/user-circle-solid.png" alt="">
+      </a>
     </div>
-    <!------ MENU MOVIL ------->
-    <div class="menu-movil">
-        <div class="menu-section">
-            <div class="menu-toggle">
-                <div class="one"></div>
-                <div class="two"></div>
-                <div class="three"></div>
-            </div>
-        </div>
+  </div>
+  <!------ MENU MOVIL ------->
+  <div class="menu-movil">
+    <div class="menu-section">
+      <div class="menu-toggle">
+        <div class="one"></div>
+        <div class="two"></div>
+        <div class="three"></div>
+      </div>
     </div>
-    <script src="/js/global.js"></script>
+  </div>
+  <script src="/js/global.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </header>

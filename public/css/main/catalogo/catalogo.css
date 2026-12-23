@@ -172,22 +172,6 @@
 .panel.lateral.izq:hover {
     overflow-y: auto;
   }
-  /*
-@supports (-moz-appearance:none) {
-  .panel.lateral.izq:hover {
-    overflow-y: auto;
-  }
-}
-
-::-webkit-scrollbar {
-    width: 5px;
-    background-color: transparent;   
-}
-
-::-webkit-scrollbar-thumb {
-    background: #e85555;
-    border-radius: 4px;
-}*/
 
 /*color iconos secciones --------------*/
 .menu-icon {
@@ -387,8 +371,18 @@
     position: relative;
     margin: 1.5%;
     border: solid 1px #c5c5c5;
-    border-radius: 5px;
-    background: white;
+    border-radius: 15px;
+    background: rgb(255, 255, 255);
+}
+
+.page-section.articulos .art:hover {
+  box-shadow: 0px 0px 20px 1px var(--rojo);
+  border: 1px solid rgba(255, 255, 255, 0.454);
+}
+
+.page-section.articulos .art:active {
+  transform: translate(0.5rem, 0.5rem);
+  box-shadow: 0px 10px 20px -15px var(--rojo)(255, 0, 0, 0.75);
 }
 
 .page-section.articulos .art2 {
@@ -404,12 +398,8 @@
 }
 
 #imgProd {
-    /*width: 90%;
-    height: auto;
-    width: 150px;
-    height: 150px;*/
     width: 100%;
-    background-image: url("../../../img/articulos/nofound.jpg");
+    /*background-image: url("../../../img/articulos/nofound.jpg");*/
     background-size: contain;
 }
 
@@ -418,9 +408,8 @@
     height: 150px;
     display: flex;
     justify-content: center;
-    background: url(/images/articulos/nofound.jpg);
+    /*background: url(/images/articulos/nofound.jpg);*/
     background-size: 100%;
-    /**/
     margin-top: 8%;
 }
 
@@ -505,6 +494,14 @@
     overflow: auto;
 }
 
+.page-section.articulos .art #reemplx {
+    font-family: 'Montserrat';
+    width: 100%;
+    font-weight: 600;
+    font-size: 13.5px;
+    /*border-bottom: solid 1px gray;*/
+}
+
 .page-section.articulos .art #oem {
     width: 100%;
     font-size: 15px;
@@ -512,7 +509,7 @@
     overflow: auto;
 }
 
-.page-section.articulos .art #oem2 {
+.page-section.articulos .art #uminvta {
     font-family: 'Montserrat';
     font-weight: 600;
     letter-spacing: 10%;
@@ -521,13 +518,20 @@
 }
 
 .page-section.articulos .art #codigo {
-    width: 50%;
+    width: 40%;
     font-size: 15px;
+}
+
+.page-section.articulos .art #codigo_reempl {
+    width: 40%;
+    font-size: 15px;
+    text-decoration: line-through; 
+    text-decoration-style: double;
 }
 
 .page-section.articulos .art #precio {
     position: relative;
-    width: 50%;
+    width: 40%;
     color: var(--rojo);
     text-align: right;
 }
@@ -540,12 +544,122 @@
     font-weight: 500 !important;
 }
 
+.btn {
+    font-family: 'Montserrat';
+    width: 40%;
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5px;
+    margin: 1% 2% 0% 1%;
+    border: solid 2px var(--rojo);
+    border-radius: 5px;
+    padding: 1rem 2rem;
+    background-size: 200%;
+    transition: all 0.6s;
+}
+
+.rojo {
+    font-family: 'Montserrat';
+    padding: 1.5px;
+    margin: 1% 2% 0% 1%;
+    width: 100%;
+    border-radius: 20px;
+    color: rgb(255, 255, 255);
+    background-image: linear-gradient(140deg, var(--rojo) 40%, white 60%);    
+}
+
+.btn:hover {
+  color: red;
+  font-weight: bolder;
+  background-position: 100%;
+  transform: translateX(0.6rem);
+  border: solid 2px var(--rojo);
+}
+
+.btn:active {
+  transform: translate(0.5rem, 0.5rem);
+  box-shadow: 0px 10px 20px -15px var(--rojo)(255, 0, 0, 0.75);
+}
+
+/*15-12-2026 SE AGREGO INTERACTIVIVDAD EN BTN(DESTACADO,SIN ST,NUEVO)*/
+.button {
+        font-family: 'Montserrat';
+        padding: 2px;
+        text-align: center;
+        color: #000;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin: 1%;
+        cursor: pointer;
+        display: inline-block;
+}
+
+.button-1 {
+            background-color: transparent;
+            border: 3px solid #d70000;
+            border-radius: 10px;
+            -webkit-transition: all .15s ease-in-out;
+            transition: all .15s ease-in-out;
+            color: #d70000;
+}
+
+.button-1:hover {
+            box-shadow: 0 0 10px 0 #d70000 inset, 0 0 20px 2px #d70000;
+            border: 3px solid #d70000;
+}
+
+.button-2 {
+            background-color: transparent;
+            border: 3px solid #1656ee;
+            border-radius: 10px;
+            -webkit-transition: all .15s ease-in-out;
+            transition: all .15s ease-in-out;
+            color: #1656ee;
+}
+
+.button-2:hover {
+            box-shadow: 0 0 10px 0 #1656ee inset, 0 0 20px 2px #1656ee;
+            border: 3px solid #1656ee;
+}
+
+.button-3 {
+            background-color: transparent;
+            border: 3px solid rgb(183, 219, 21);
+            border-radius: 10px;
+            -webkit-transition: all .15s ease-in-out;
+            transition: all .15s ease-in-out;
+            color: rgb(183, 219, 21);
+}
+
+.button-3:hover {
+            box-shadow: 0 0 10px 0 rgb(183, 219, 21) inset, 0 0 20px 2px rgb(183, 219, 21);
+            border: 3px solid rgb(183, 219, 21);
+}
+
+@keyframes pulse {
+                0% {
+                    transform: scale(1);
+                }
+
+                70% {
+                    transform: scale(.9);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+}
+/*
 .art.wrap a:not(#link_foto) {
     font-family: 'Montserrat';
-    width: 94px;
+    width: 35%;
     color: white;
-    padding: 3px;
-    margin: 0 2%;
+    background-image: linear-gradient(20deg, white 50%, var(--rojo) 50%);
+    padding: 1.5px;
+    margin: 1% 2%;
     border: solid 2px var(--rojo);
     border-radius: 5px;
     text-decoration: none;
@@ -553,21 +667,40 @@
     background: var(--rojo);
     transition: 0.3s all;
 }
-
+*/
 .art.wrap .action.select {
     background: #7dd200;
     border: solid #8cf942;
 }
 
 .art.wrap a:hover {
-    border: solid 2px var(--rojo);
-    background: white;
-    color: var(--rojo);
+    box-shadow: 0px 0px 5px 1px var(--rojo);
+  border: 1px solid rgba(255, 255, 255, 0.454);
 }
 
 .art.wrap.select .action.select:hover {
     background: white;
     color: green;
+}
+
+.marquee-track {
+        display: flex;
+        gap: 2px;
+        width: max-content;
+        animation: scroll 2s linear infinite;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-15%);
+    }
+}
+/* Pause on hover */
+.marquee-track:hover {
+                animation-play-state: paused;
 }
 
 /* PAGINACION ---------------*/
@@ -596,7 +729,6 @@
     border: solid 1px black;
 }
 
-/**/
 .how {
     position: absolute;
     right: 18%;
@@ -638,14 +770,70 @@
 }
 
 .pendientes-aviso button {
-    background-color: white;
+    font-family: 'Montserrat';
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
     border: none;
-    padding: 5px;
-    border-radius: 10px;
-    margin-top: 10px;
+    padding: 2px;
+    border-radius: 20px;
+    margin: 1%;
+    display: inline-block;
     cursor: pointer;
+    background-color: #dd1111;
+}
+#add {
+    font-family: 'Montserrat';
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    border: none;
+    padding: 2px;
+    border-radius: 20px;
+    margin: 1%;
+    display: inline-block;
+    cursor: pointer;
+    background-color: rgb(255, 238, 0);
 }
 
+.pendientes-aviso button:active {
+  transform: translate(0.5rem, 0.5rem);
+  box-shadow: 0px 10px 20px -15px var(--rojo)(255, 0, 0, 0.75);
+}
+
+.btn_pdte {    
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: solid 2px rgb(255 187 0);
+    background-size: 200%;
+    transition: all 0.6s;
+}
+
+.pdte_add  {
+    font-family: 'Montserrat';
+    padding: 1.5px;
+    margin: 1% 2% 0% 1%;
+    width: 100%;
+    border-radius: 20px;
+    color: rgb(0, 0, 0);
+    background-image: linear-gradient(140deg, #edd02d  40%, white 60%);    
+}
+
+.pdte_add:hover {
+  color: #d70000;
+  font-weight: bolder;
+  background-position: 100%;
+  transform: translateX(0.4rem);
+  border: solid 2px rgb(255, 187, 0);
+}
+
+.pdte_add:active {
+  transform: translate(0.5rem, 0.5rem);
+  box-shadow: 0px 10px 20px -15px var(--rojo)(255, 0, 0, 0.75);
+}
 
 /* EXTRA SMALL----------------------------------------------------- */
 @media (max-width: 768px) {

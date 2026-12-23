@@ -88,12 +88,10 @@ module.exports = (sequelize, dataTypes) => {
     pr_nuevo: {
       type: dataTypes.STRING,      
       allowNull: false,
+    },
+    reemplx: {
+      type: dataTypes.STRING,      
     }
-    /*
-    padre: {
-      type: dataTypes.INTEGER,
-      allowNull: false,
-    },*/
   };
   const Articulo = sequelize.define(alias, cols, { timestamps: false });
 
